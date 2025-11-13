@@ -28,7 +28,7 @@ impl Statistics {
         let max_fitness = fitnesses[len - 1];
         let avg_fitness = fitnesses.iter().sum::<f32>() / (len as f32);
 
-        let median_fitness = if len % 2 == 0 {
+        let median_fitness = if len.is_multiple_of(2) {
             (fitnesses[len / 2 - 1] + fitnesses[len / 2]) / 2.0
         } else {
             fitnesses[len / 2]

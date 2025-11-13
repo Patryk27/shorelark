@@ -12,7 +12,7 @@ Feeling curious? I've described the implementation _ab ovo_ on my blog:
 
 ### Using Cargo and npm
 
-Requires `cargo`, `npm` and `wasm-pack` (0.11.0):
+Requires `cargo`, `npm` and `wasm-pack`:
 
 ```bash
 # Clone the repository

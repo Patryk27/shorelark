@@ -52,13 +52,6 @@
           ];
         };
 
-        # nixpkgs has wasm-bindgen-cli v0.2.91, but we need the newer one
-        wasmBindgenCli = pkgs.wasm-bindgen-cli.override {
-          version = "0.2.92";
-          hash = "sha256-1VwY8vQy7soKEgbki4LD+v259751kKxSxmo/gqE6yV0=";
-          cargoHash = "sha256-aACJ+lYNEU8FFBs158G1/JG8sc6Rq080PeKCMnwdpH0=";
-        };
-
         rust = (pkgs.rust-bin.fromRustupToolchainFile ./rust-toolchain).override {
           targets = [ "wasm32-unknown-unknown" ];
         };
@@ -100,7 +93,7 @@
 
           cp ${shorelarkWasmManifest} package.json
 
-          ${wasmBindgenCli}/bin/wasm-bindgen \
+          ${pkgs.wasm-bindgen-cli}/bin/wasm-bindgen \
               lib_simulation_wasm.wasm \
               --out-dir .
         '';
