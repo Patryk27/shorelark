@@ -27,10 +27,11 @@ impl Brain {
     pub(crate) fn propagate(&self, vision: Vec<f32>) -> (f32, f32) {
         let response = self.nn.propagate(vision);
 
-        let r0 = response[0].clamp(0.0, 1.0) - 0.5;
-        let r1 = response[1].clamp(0.0, 1.0) - 0.5;
-        let speed = (r0 + r1).clamp(-self.speed_accel, self.speed_accel);
-        let rotation = (r0 - r1).clamp(-self.rotation_accel, self.rotation_accel);
+        let speed = response[0].clamp(0.0, 2.0) - 1.0;
+        let rotation = response[1].clamp(0.0, 2.0) - 1.0;
+
+        let speed = speed.clamp(-self.speed_accel, self.speed_accel);
+        let rotation = rotation.clamp(-self.rotation_accel, self.rotation_accel);
 
         (speed, rotation)
     }
