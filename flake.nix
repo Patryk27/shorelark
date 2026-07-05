@@ -41,10 +41,19 @@
     };
   };
 
-  outputs = { self, naersk, napalm, nixpkgs, rust-overlay, utils }:
-    utils.lib.eachDefaultSystem (system:
+  outputs =
+    {
+      self,
+      naersk,
+      napalm,
+      nixpkgs,
+      rust-overlay,
+      utils,
+    }:
+    utils.lib.eachDefaultSystem (
+      system:
       let
-        pkgs = (import nixpkgs) {
+        pkgs = import nixpkgs {
           inherit system;
 
           overlays = [
