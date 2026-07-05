@@ -121,8 +121,15 @@
           '';
         };
 
+        app = utils.lib.mkApp {
+          drv = pkgs.writeShellScriptBin "app" ''
+            ${pkgs.php}/bin/php -S localhost:8080 -t ${package}
+          '';
+        };
+
       in
       {
+        defaultApp = app;
         defaultPackage = package;
       }
     );

@@ -40,11 +40,8 @@ $ npm run start
 $ git clone https://github.com/Patryk27/shorelark
 $ cd shorelark
 
-# Build the application
-$ nix build
-
-# Start the application
-$ nix run nixpkgs#php -- -S localhost:8080 -t result
+# Build and start the application
+$ nix run
 
 # Now simply open `http://localhost:8080` in your web browser :-)
 ```
