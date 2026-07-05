@@ -61,9 +61,7 @@
           ];
         };
 
-        rust = (pkgs.rust-bin.fromRustupToolchainFile ./rust-toolchain).override {
-          targets = [ "wasm32-unknown-unknown" ];
-        };
+        rust = pkgs.rust-bin.fromRustupToolchainFile ./rust-toolchain.toml;
 
         naersk' = pkgs.callPackage naersk {
           cargo = rust;

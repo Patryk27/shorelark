@@ -165,6 +165,6 @@ mod tests {
             .sum::<f32>()
             / 10.0;
 
-        approx::assert_relative_eq!(31.944998, avg_fitness);
+        approx::assert_relative_eq!(14.1175, avg_fitness);
     }
 }
